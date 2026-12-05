@@ -23,9 +23,7 @@ aws/
     sqs/                    # SQS (yologram-search-indexing-prod — 검색 인덱싱 작업 + DLQ)
   services/
     yologram-api-v1/        # Spring Boot API (ECS Fargate SPOT)
-    yologram-api-v2/        # FastAPI (ECS Fargate SPOT)
     yologram-web-v1/        # S3 + CloudFront (SPA)
-    yologram-web-v2/        # Next.js (ECS Fargate SPOT)
     yologram-worker/        # Spring Boot 비동기 워커 (ECS Fargate SPOT 0.5vCPU/1GB, 인바운드 없음)
     yologram-admin-web/     # 어드민 웹, S3 + CloudFront (SPA)
   tools/
@@ -34,6 +32,8 @@ aws/
 ```
 
 ## 요금
+
+> 2026-12 api-v2·web-v2를 제거했다 — 아래 표는 제거 전 실측이라 ECS Fargate(태스크 4→2)·퍼블릭 IP(5→3) 항목이 그만큼 줄어든다 (재측정 전)
 
 월 요금 (Cost Explorer 실측. 2026-08-21~29 9일치 실사용료 $33.58을 월 환산한 값이 $113.42로, 아래 항목 합계와 오차 0.5% 이내로 일치한다)
 

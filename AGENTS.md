@@ -88,31 +88,11 @@ yologger AWS 계정 인프라(yologram 서비스, yologger-blog, n8n, Bedrock KB
 - 컨테이너 환경변수는 SPRING_PROFILES_ACTIVE만 주입, 나머지는 앱이 SSM에서 직접 read
 - vpc_link_id 변수 필요
 
-### yologram-api-v2 (aws/services/yologram-api-v2/)
-- ECS Fargate SPOT (0.5 vCPU, 1GB)
-- FastAPI (Python), 컨테이너 포트 5000
-- ECR: yologram-api-v2
-- API Gateway 경로: api.yologram.link/api/v2/*
-- Cloud Map 서비스 디스커버리로 API Gateway 연결
-- SSM: OTEL_EXPORTER_OTLP_ENDPOINT, OTEL_EXPORTER_OTLP_HEADERS, DB_URL/DB_USERNAME/DB_PASSWORD, JWT_SECRET
-- 환경변수: APP_PROFILE=prod (DB/JWT/OTEL은 SSM SecureString으로 컨테이너 주입)
-- vpc_link_id 변수 필요
-
 ### yologram-web-v1 (aws/services/yologram-web-v1/)
 - S3 + CloudFront (SPA)
 - 도메인: web.v1.yologram.link
 - ACM 인증서: us-east-1 (CloudFront 요구사항)
 - VPC 무관
-
-### yologram-web-v2 (aws/services/yologram-web-v2/)
-- ECS Fargate SPOT (0.25 vCPU, 512MB)
-- Next.js, 컨테이너 포트 3000
-- ECR: yologram-web-v2
-- 커스텀 도메인: web.v2.yologram.link (API Gateway)
-- Cloud Map 서비스 디스커버리로 API Gateway 연결
-- SSM: OTEL_EXPORTER_OTLP_ENDPOINT, OTEL_EXPORTER_OTLP_HEADERS
-- 환경변수: APP_ENV=production
-- vpc_link_id 변수 필요
 
 ### yologram-admin-web (aws/services/yologram-admin-web/)
 - S3 + CloudFront (SPA)
