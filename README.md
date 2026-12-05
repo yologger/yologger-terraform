@@ -1,6 +1,6 @@
 # yologger-terraform
 
-yologger AWS 계정 인프라 (Terraform). 디렉토리별로 독립된 state를 가진다.
+yologger AWS 계정 인프라 (Terraform). 디렉토리별로 독립된 state를 S3 backend(yologger-terraform-state)에 둔다.
 
 > 서비스 도메인·아키텍처 다이어그램은 yologram 레포 README, 작업 규칙은 [AGENTS.md](AGENTS.md) 참조.
 
@@ -21,6 +21,7 @@ aws/
     opensearch/             # OpenSearch 관리형 — 코드만 있고 도메인 미생성(요금 때문에 self-host로 대체)
     lightsail/opensearch/   # OpenSearch 셀프호스팅 (small_3_0 + Dashboards + Caddy, opensearch.yologram.link)
     sqs/                    # SQS (yologram-search-indexing-prod — 검색 인덱싱 작업 + DLQ)
+    tfstate/                # terraform state 저장 S3 버킷 (yologger-terraform-state, 버전관리·잠금)
   services/
     yologram-api-v1/        # Spring Boot API (ECS Fargate SPOT)
     yologram-web-v1/        # S3 + CloudFront (SPA)

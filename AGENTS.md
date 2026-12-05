@@ -10,7 +10,7 @@ yologger AWS 계정 인프라(yologram 서비스, yologger-blog, n8n, Bedrock KB
 
 - AWS profile: yologram
 - 리전: ap-northeast-2 (서울)
-- 디렉토리별 독립 state — aws/{global,services,tools}/{리소스}. state는 로컬 (각 디렉토리의 terraform.tfstate — gitignore. 디렉토리를 옮길 때는 git이 아니라 파일시스템으로 함께 옮겨야 리소스가 재생성되지 않는다)
+- 디렉토리별 독립 state — aws/{global,services,tools}/{리소스}. state는 S3 backend (버킷 yologger-terraform-state, key는 디렉토리 경로/terraform.tfstate, use_lockfile 잠금 — terraform 1.10 이상). 버킷은 aws/global/tfstate가 관리한다. 새 디렉토리는 backend 블록의 key만 바꿔 복사한다
 - provider 캐시: ~/.terraformrc의 plugin_cache_dir로 공용화 — 지정하지 않으면 AWS provider(648MB)가 디렉토리마다 복사돼 18개 기준 11GB가 중복된다
 - terraform apply는 사용자가 직접 실행. Claude는 코드 변경까지만 수행
 

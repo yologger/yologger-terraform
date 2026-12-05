@@ -1,4 +1,13 @@
 terraform {
+  backend "s3" {
+    bucket       = "yologger-terraform-state"
+    key          = "aws/global/ecs/terraform.tfstate"
+    region       = "ap-northeast-2"
+    profile      = "yologram"
+    encrypt      = true
+    use_lockfile = true
+  }
+
   required_version = ">= 1.0"
 
   required_providers {
