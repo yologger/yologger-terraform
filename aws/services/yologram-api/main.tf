@@ -1,5 +1,5 @@
 resource "aws_ecr_repository" "this" {
-  name                 = "yologram-api-v1"
+  name                 = "yologram-api"
   image_tag_mutability = "MUTABLE"
   force_delete         = true
 
@@ -30,7 +30,7 @@ resource "aws_ecr_lifecycle_policy" "this" {
 }
 
 resource "aws_iam_role" "task" {
-  name = "yologram-api-v1-prod-role"
+  name = "yologram-api-prod-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -81,7 +81,7 @@ resource "aws_iam_role_policy" "task_ssm_read" {
           "ssm:GetParameters",
           "ssm:GetParametersByPath",
         ]
-        Resource = "arn:aws:ssm:ap-northeast-2:${data.aws_caller_identity.current.account_id}:parameter/yologram/service/yologram-api-v1_*"
+        Resource = "arn:aws:ssm:ap-northeast-2:${data.aws_caller_identity.current.account_id}:parameter/yologram/service/yologram-api_*"
       }
     ]
   })
@@ -156,7 +156,7 @@ resource "aws_iam_role_policy" "task_sqs_send" {
 }
 
 resource "aws_ssm_parameter" "jwt_secret_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/yologram.auth.jwt.secret"
+  name  = "/yologram/service/yologram-api_prod/yologram.auth.jwt.secret"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -166,7 +166,7 @@ resource "aws_ssm_parameter" "jwt_secret_prod" {
 }
 
 resource "aws_ssm_parameter" "admin_jwt_secret_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/yologram.auth.admin-jwt.secret"
+  name  = "/yologram/service/yologram-api_prod/yologram.auth.admin-jwt.secret"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -176,7 +176,7 @@ resource "aws_ssm_parameter" "admin_jwt_secret_prod" {
 }
 
 resource "aws_ssm_parameter" "redis_host_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/cache.data.redis.host"
+  name  = "/yologram/service/yologram-api_prod/cache.data.redis.host"
   type  = "String"
   value = "PLACEHOLDER"
 
@@ -185,7 +185,7 @@ resource "aws_ssm_parameter" "redis_host_prod" {
   }
 }
 resource "aws_ssm_parameter" "grafana_metrics_url_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/management.otlp.metrics.export.url"
+  name  = "/yologram/service/yologram-api_prod/management.otlp.metrics.export.url"
   type  = "String"
   value = "PLACEHOLDER"
 
@@ -195,7 +195,7 @@ resource "aws_ssm_parameter" "grafana_metrics_url_prod" {
 }
 
 resource "aws_ssm_parameter" "grafana_metrics_auth_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/management.otlp.metrics.export.headers.Authorization"
+  name  = "/yologram/service/yologram-api_prod/management.otlp.metrics.export.headers.Authorization"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -205,7 +205,7 @@ resource "aws_ssm_parameter" "grafana_metrics_auth_prod" {
 }
 
 resource "aws_ssm_parameter" "grafana_traces_endpoint_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/management.otlp.tracing.endpoint"
+  name  = "/yologram/service/yologram-api_prod/management.otlp.tracing.endpoint"
   type  = "String"
   value = "PLACEHOLDER"
 
@@ -215,7 +215,7 @@ resource "aws_ssm_parameter" "grafana_traces_endpoint_prod" {
 }
 
 resource "aws_ssm_parameter" "grafana_traces_auth_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/management.otlp.tracing.headers.Authorization"
+  name  = "/yologram/service/yologram-api_prod/management.otlp.tracing.headers.Authorization"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -225,7 +225,7 @@ resource "aws_ssm_parameter" "grafana_traces_auth_prod" {
 }
 
 resource "aws_ssm_parameter" "grafana_logs_endpoint_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/management.otlp.logging.endpoint"
+  name  = "/yologram/service/yologram-api_prod/management.otlp.logging.endpoint"
   type  = "String"
   value = "PLACEHOLDER"
 
@@ -235,7 +235,7 @@ resource "aws_ssm_parameter" "grafana_logs_endpoint_prod" {
 }
 
 resource "aws_ssm_parameter" "grafana_logs_auth_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/management.otlp.logging.headers.Authorization"
+  name  = "/yologram/service/yologram-api_prod/management.otlp.logging.headers.Authorization"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -248,7 +248,7 @@ resource "aws_ssm_parameter" "grafana_logs_auth_prod" {
 ## SSM Parameter Store (DB prod) ##
 #################################
 resource "aws_ssm_parameter" "db_writer_url_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/database.main.writer.datasource.url"
+  name  = "/yologram/service/yologram-api_prod/database.main.writer.datasource.url"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -258,7 +258,7 @@ resource "aws_ssm_parameter" "db_writer_url_prod" {
 }
 
 resource "aws_ssm_parameter" "db_writer_username_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/database.main.writer.datasource.username"
+  name  = "/yologram/service/yologram-api_prod/database.main.writer.datasource.username"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -268,7 +268,7 @@ resource "aws_ssm_parameter" "db_writer_username_prod" {
 }
 
 resource "aws_ssm_parameter" "db_writer_password_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/database.main.writer.datasource.password"
+  name  = "/yologram/service/yologram-api_prod/database.main.writer.datasource.password"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -278,7 +278,7 @@ resource "aws_ssm_parameter" "db_writer_password_prod" {
 }
 
 resource "aws_ssm_parameter" "db_reader_url_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/database.main.reader.datasource.url"
+  name  = "/yologram/service/yologram-api_prod/database.main.reader.datasource.url"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -288,7 +288,7 @@ resource "aws_ssm_parameter" "db_reader_url_prod" {
 }
 
 resource "aws_ssm_parameter" "db_reader_username_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/database.main.reader.datasource.username"
+  name  = "/yologram/service/yologram-api_prod/database.main.reader.datasource.username"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -298,7 +298,7 @@ resource "aws_ssm_parameter" "db_reader_username_prod" {
 }
 
 resource "aws_ssm_parameter" "db_reader_password_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/database.main.reader.datasource.password"
+  name  = "/yologram/service/yologram-api_prod/database.main.reader.datasource.password"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -308,15 +308,17 @@ resource "aws_ssm_parameter" "db_reader_password_prod" {
 }
 
 resource "aws_security_group" "this" {
-  name        = "yologram-api-v1-prod-sg"
-  description = "Security group for yologram-api-v1-prod"
+  name        = "yologram-api-prod-sg"
+  description = "Security group for yologram-api-prod"
   vpc_id      = data.aws_vpc.prod.id
 
+  # API Gateway VPC Link에서 오는 요청만 받는다 — 퍼블릭 IP로 직접 붙어 게이트웨이를 우회하면
+  # X-Client-Ip(게이트웨이가 덮어쓰는 원 클라이언트 IP)를 위조할 수 있다
   ingress {
-    from_port   = 5000
-    to_port     = 5000
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    from_port       = 5000
+    to_port         = 5000
+    protocol        = "tcp"
+    security_groups = [data.aws_security_group.vpc_link.id]
   }
 
   egress {
@@ -327,12 +329,12 @@ resource "aws_security_group" "this" {
   }
 
   tags = {
-    Name = "yologram-api-v1-prod-sg"
+    Name = "yologram-api-prod-sg"
   }
 }
 
 resource "aws_ecs_task_definition" "this" {
-  family                   = "yologram-api-v1-prod"
+  family                   = "yologram-api-prod"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
   # 0.25vCPU/0.5GB에서 한 단계 상향. 0.25vCPU는 JVM·워커 부팅에 빡빡해
@@ -345,7 +347,7 @@ resource "aws_ecs_task_definition" "this" {
 
   container_definitions = jsonencode([
     {
-      name      = "yologram-api-v1"
+      name      = "yologram-api"
       image     = "${aws_ecr_repository.this.repository_url}:latest"
       essential = true
       portMappings = [
@@ -365,7 +367,7 @@ resource "aws_ecs_task_definition" "this" {
 }
 
 resource "aws_service_discovery_service" "this" {
-  name = "yologram-api-v1"
+  name = "yologram-api"
 
   dns_config {
     namespace_id = data.aws_service_discovery_dns_namespace.this.id
@@ -382,7 +384,7 @@ resource "aws_service_discovery_service" "this" {
 }
 
 resource "aws_ecs_service" "this" {
-  name                   = "yologram-api-v1-prod"
+  name                   = "yologram-api-prod"
   cluster                = "ecs-prod"
   task_definition        = aws_ecs_task_definition.this.arn
   desired_count          = 1
@@ -401,7 +403,7 @@ resource "aws_ecs_service" "this" {
 
   service_registries {
     registry_arn   = aws_service_discovery_service.this.arn
-    container_name = "yologram-api-v1"
+    container_name = "yologram-api"
     container_port = 5000
   }
 }
@@ -421,13 +423,15 @@ resource "aws_apigatewayv2_integration" "this" {
   # 원 클라이언트 IP 전달 — HTTP API + private integration(VPC Link)에서는 백엔드가 보는
   # remoteAddr이 VPC 내부 주소다(실측: 조회 이벤트 ip에 10.0.2.195 기록 → dedup이 사설 IP 하나로 수렴).
   # X-Forwarded-For는 파라미터 매핑 예약 헤더라 채울 수 없어, 원 IP를 얻는 유일한 경로인
-  # $context.identity.sourceIp를 커스텀 헤더로 넘긴다 (api-v1 ClientIpResolver가 이 헤더를 우선 사용).
+  # $context.identity.sourceIp를 커스텀 헤더로 넘긴다 (api ClientIpResolver가 이 헤더를 우선 사용).
   # overwrite인 이유: 클라이언트가 같은 헤더를 위조해 보내도 게이트웨이 값으로 덮인다(조회수 조작 방지)
   request_parameters = {
     "overwrite:header.X-Client-Ip" = "$context.identity.sourceIp"
   }
 }
 
+# 엔드포인트 /api/v1은 API 버전이라 서비스 이름(yologram-api)과 무관하게 유지한다.
+# 2026-12 yologram-api-v1 디렉토리에서 import로 옮겨왔다 (라우트를 지웠다 다시 만들지 않고 target만 교체)
 resource "aws_apigatewayv2_route" "this" {
   api_id    = local.api_gateway_id
   route_key = "ANY /api/v1/{proxy+}"
@@ -441,13 +445,13 @@ resource "aws_apigatewayv2_route" "this" {
 # uri는 tf가 실제 값을 관리하고, 자격증명만 PLACEHOLDER로 두고 콘솔에서 채운다.
 # on/off 스위치(opensearch.main.enabled)는 SSM이 아니라 각 앱의 application-{env}.yaml에 둔다 — 환경별 고정값이라
 resource "aws_ssm_parameter" "opensearch_uri_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/opensearch.main.uri"
+  name  = "/yologram/service/yologram-api_prod/opensearch.main.uri"
   type  = "SecureString"
   value = "https://opensearch.yologram.link"
 }
 
 resource "aws_ssm_parameter" "opensearch_username_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/opensearch.main.username"
+  name  = "/yologram/service/yologram-api_prod/opensearch.main.username"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
@@ -457,7 +461,7 @@ resource "aws_ssm_parameter" "opensearch_username_prod" {
 }
 
 resource "aws_ssm_parameter" "opensearch_password_prod" {
-  name  = "/yologram/service/yologram-api-v1_prod/opensearch.main.password"
+  name  = "/yologram/service/yologram-api_prod/opensearch.main.password"
   type  = "SecureString"
   value = "PLACEHOLDER"
 

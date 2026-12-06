@@ -34,3 +34,8 @@ data "aws_apigatewayv2_apis" "this" {
   protocol_type = "HTTP"
   name          = "yologram-gateway"
 }
+
+data "aws_security_group" "vpc_link" {
+  vpc_id = data.aws_vpc.prod.id
+  name   = "api-gateway-vpc-link-sg"
+}

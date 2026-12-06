@@ -77,20 +77,21 @@ yologger AWS 계정 인프라(yologram 서비스, yologger-blog, n8n, Bedrock KB
 
 ## Services
 
-### yologram-api-v1 (aws/services/yologram-api-v1/)
+### yologram-api (aws/services/yologram-api/)
 - ECS Fargate SPOT (0.5 vCPU, 1GB)
 - Spring Boot, 컨테이너 포트 5000
-- ECR: yologram-api-v1
+- ECR: yologram-api (2026-12 yologram-api-v1에서 이름 변경 — 엔드포인트 /api/v1은 유지)
 - API Gateway 경로: api.yologram.link/api/v1/*
 - Cloud Map 서비스 디스커버리로 API Gateway 연결
+- SG: 5000 인바운드는 VPC Link SG(api-gateway-vpc-link-sg)에서만 — 퍼블릭 IP 직접 접근으로 게이트웨이(X-Client-Ip 덮어쓰기) 우회 차단
 - IAM: sqs-send 정책 — 검색 인덱싱 큐 SendMessage·GetQueueUrl만 (소비 권한은 주지 않는다)
 - SSM(prod): Grafana OTLP (metrics/traces/logs) + DB writer/reader 접속정보 + JWT secret(유저·어드민) + Redis host(yologram.redis.host — ElastiCache valkey-prod, 커스텀 키인 이유: 로컬이 prod 파라미터 경로를 import하므로 spring.data.redis.host 그대로면 localhost를 덮어씀)
 - 컨테이너 환경변수는 SPRING_PROFILES_ACTIVE만 주입, 나머지는 앱이 SSM에서 직접 read
 - vpc_link_id 변수 필요
 
-### yologram-web-v1 (aws/services/yologram-web-v1/)
+### yologram-web (aws/services/yologram-web/)
 - S3 + CloudFront (SPA)
-- 도메인: web.v1.yologram.link
+- 도메인: web.yologram.link (2026-12 web.v1.yologram.link에서 변경)
 - ACM 인증서: us-east-1 (CloudFront 요구사항)
 - VPC 무관
 
@@ -113,7 +114,7 @@ yologger AWS 계정 인프라(yologram 서비스, yologger-blog, n8n, Bedrock KB
 ## Terraform 명령어
 
 ```
-cd aws/services/yologram-api-v1    # 각 디렉토리에서 개별 실행
+cd aws/services/yologram-api       # 각 디렉토리에서 개별 실행
 terraform init
 terraform plan
 terraform apply

@@ -23,8 +23,8 @@ aws/
     sqs/                    # SQS (yologram-search-indexing-prod — 검색 인덱싱 작업 + DLQ)
     tfstate/                # terraform state 저장 S3 버킷 (yologger-terraform-state, 버전관리·잠금)
   services/
-    yologram-api-v1/        # Spring Boot API (ECS Fargate SPOT)
-    yologram-web-v1/        # S3 + CloudFront (SPA)
+    yologram-api/           # Spring Boot API (ECS Fargate SPOT)
+    yologram-web/           # S3 + CloudFront (SPA)
     yologram-worker/        # Spring Boot 비동기 워커 (ECS Fargate SPOT 0.5vCPU/1GB, 인바운드 없음)
     yologram-admin-web/     # 어드민 웹, S3 + CloudFront (SPA)
   tools/

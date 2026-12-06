@@ -12,8 +12,8 @@
 
 ### Services (aws/services/)
 - n8n: Lightsail + Docker Compose (n8n + Caddy)
-- yologram-api-v1: ECS Fargate, Spring Boot, 포트 5000
-- yologram-web-v1: S3 + CloudFront
+- yologram-api: ECS Fargate, Spring Boot, 포트 5000
+- yologram-web: S3 + CloudFront
 
 ## 1단계: 보안/정리 (진행 중)
 

@@ -2,7 +2,7 @@
 ## S3   ##
 ##########
 resource "aws_s3_bucket" "this" {
-  bucket = "yologram-web-v1"
+  bucket = "yologram-web"
 }
 
 resource "aws_s3_bucket_public_access_block" "this" {
@@ -39,7 +39,7 @@ resource "aws_s3_bucket_policy" "this" {
 ## CloudFront ##
 ################
 resource "aws_cloudfront_origin_access_control" "this" {
-  name                              = "yologram-web-v1-oac"
+  name                              = "yologram-web-oac"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
@@ -48,18 +48,18 @@ resource "aws_cloudfront_origin_access_control" "this" {
 resource "aws_cloudfront_distribution" "this" {
   origin {
     domain_name              = aws_s3_bucket.this.bucket_regional_domain_name
-    origin_id                = "s3-yologram-web-v1"
+    origin_id                = "s3-yologram-web"
     origin_access_control_id = aws_cloudfront_origin_access_control.this.id
   }
 
   enabled             = true
   default_root_object = "index.html"
-  aliases             = ["web.v1.yologram.link"]
+  aliases             = ["web.yologram.link"]
 
   default_cache_behavior {
     allowed_methods        = ["GET", "HEAD"]
     cached_methods         = ["GET", "HEAD"]
-    target_origin_id       = "s3-yologram-web-v1"
+    target_origin_id       = "s3-yologram-web"
     viewer_protocol_policy = "redirect-to-https"
 
     forwarded_values {
@@ -100,7 +100,7 @@ resource "aws_cloudfront_distribution" "this" {
 #############################
 resource "aws_acm_certificate" "this" {
   provider          = aws.us_east_1
-  domain_name       = "web.v1.yologram.link"
+  domain_name       = "web.yologram.link"
   validation_method = "DNS"
 
   lifecycle {
@@ -133,9 +133,9 @@ resource "aws_acm_certificate_validation" "this" {
 ################
 ## Route 53   ##
 ################
-resource "aws_route53_record" "web_v1" {
+resource "aws_route53_record" "web" {
   zone_id = var.route53_zone_id
-  name    = "web.v1.yologram.link"
+  name    = "web.yologram.link"
   type    = "A"
 
   alias {

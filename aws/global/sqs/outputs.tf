@@ -1,5 +1,5 @@
 output "search_indexing_queue_url" {
-  description = "검색 인덱싱 큐 URL (api-v1·v2 발행 / worker 소비)"
+  description = "검색 인덱싱 큐 URL (api 발행 / worker 소비)"
   value       = aws_sqs_queue.search_indexing_prod.url
 }
 

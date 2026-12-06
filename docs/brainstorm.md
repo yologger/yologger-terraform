@@ -16,7 +16,7 @@
 ## 디렉토리 전략
 
 - aws/global/ - 환경 공통 리소스 (VPC, ECS, API Gateway, Database, ElastiCache, OpenSearch, IAM)
-- aws/services/ - 개별 서비스 인프라 (n8n, api-v1/v2, web-v1/v2)
+- aws/services/ - 개별 서비스 인프라 (n8n, api, web, worker, admin-web)
 - 각 디렉토리가 독립된 state를 가짐 → blast radius 축소, 개별 apply 가능
 
 ## Data Source 패턴

@@ -138,7 +138,7 @@ resource "aws_iam_role_policy" "task_kinesis_get" {
 ################################
 
 # 검색 인덱싱 큐 소비 — 메시지를 받아 DB 조회 후 OpenSearch에 bulk 인덱싱한다.
-# 발행은 api-v1·v2 몫이라 SendMessage는 주지 않는다.
+# 발행은 api 몫이라 SendMessage는 주지 않는다.
 # ChangeMessageVisibility는 처리 실패 시 재시도 시점을 조정하는 데 쓴다(레거시 패턴).
 # DLQ는 SQS가 리드라이브 정책으로 직접 옮기므로 워커에 DLQ 권한이 필요하지 않다
 resource "aws_iam_role_policy" "task_sqs_receive" {

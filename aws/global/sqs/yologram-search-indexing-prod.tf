@@ -1,4 +1,4 @@
-# 검색 인덱싱 큐 — api-v1·v2가 인덱싱 작업을 넣고 worker가 꺼내 OpenSearch에 bulk 인덱싱한다.
+# 검색 인덱싱 큐 — api가 인덱싱 작업을 넣고 worker가 꺼내 OpenSearch에 bulk 인덱싱한다.
 #
 # 레거시(yologram-legacy)는 워커가 없어 api가 produce·consume을 겸했지만, 우리는 worker가 있으므로
 # 발행(api)과 소비(worker)를 분리한다. 조회수 파이프라인이 Kinesis인 것과 달리 여기서 SQS를 쓰는 이유는

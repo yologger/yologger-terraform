@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
     bucket       = "yologger-terraform-state"
-    key          = "aws/services/yologram-api-v1/terraform.tfstate"
+    key          = "aws/services/yologram-api/terraform.tfstate"
     region       = "ap-northeast-2"
     profile      = "yologram"
     encrypt      = true
