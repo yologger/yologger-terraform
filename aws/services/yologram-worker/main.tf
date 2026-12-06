@@ -224,42 +224,9 @@ resource "aws_ssm_parameter" "grafana_logs_auth_prod" {
 }
 
 # Discord 봇 토큰 — 뉴스 요약 알림을 yologram 봇으로 발송 (채널 ID·enabled는 yaml, 실제 값은 콘솔에서 직접 입력).
-# 봇 전환 배포·알림 확인 후 아래 웹훅 url 3개는 제거 예정
+# 이전 웹훅 url 3개(yologram.webhooks.discord.{tech,invest,politics}-news.url)는 봇 전환 후 삭제
 resource "aws_ssm_parameter" "discord_bot_token_prod" {
   name  = "/yologram/service/yologram-worker_prod/yologram.discord.bot-token"
-  type  = "SecureString"
-  value = "PLACEHOLDER"
-
-  lifecycle {
-    ignore_changes = [value]
-  }
-}
-
-# Discord 웹훅 — 채널별 url (요약 알림. enabled는 yaml에서 관리, 실제 값은 콘솔에서 직접 입력).
-# 프로퍼티 경로 개편(yologram.webhooks.discord.{채널}-news)으로 이관 완료 —
-# 구 이름(yologram.discord.webhooks.{채널}.url) 3개는 배포·알림 확인 후 삭제했다(tf 관리 밖이라 CLI 삭제)
-resource "aws_ssm_parameter" "discord_webhook_tech_url_prod" {
-  name  = "/yologram/service/yologram-worker_prod/yologram.webhooks.discord.tech-news.url"
-  type  = "SecureString"
-  value = "PLACEHOLDER"
-
-  lifecycle {
-    ignore_changes = [value]
-  }
-}
-
-resource "aws_ssm_parameter" "discord_webhook_invest_url_prod" {
-  name  = "/yologram/service/yologram-worker_prod/yologram.webhooks.discord.invest-news.url"
-  type  = "SecureString"
-  value = "PLACEHOLDER"
-
-  lifecycle {
-    ignore_changes = [value]
-  }
-}
-
-resource "aws_ssm_parameter" "discord_webhook_politics_url_prod" {
-  name  = "/yologram/service/yologram-worker_prod/yologram.webhooks.discord.politics-news.url"
   type  = "SecureString"
   value = "PLACEHOLDER"
 
